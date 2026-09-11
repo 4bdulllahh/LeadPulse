@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+
+leadsveri/build/
+leadsveri/dist/
+leadsveri/*.xlsx
+leadsveri/*_verified.xlsx
