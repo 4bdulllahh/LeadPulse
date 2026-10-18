@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- LeadPulse: a heartbeat line that ends in a tick ("this lead is alive").
+       Blue to green are the app theme's accent and confirm colours. -->
+  <defs>
+    <linearGradient id="pulse" x1="8" y1="0" x2="248" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4e94e6"/>
+      <stop offset="0.5" stop-color="#2fb4c4"/>
+      <stop offset="1" stop-color="#48bc7e"/>
+    </linearGradient>
+  </defs>
+  <path d="M14 136 H56 L72 102 L88 168 L108 38 L128 214 L146 136 H160 L186 166 L244 70"
+        fill="none" stroke="url(#pulse)" stroke-width="20" stroke-linecap="round"
+        stroke-linejoin="round"/>
+</svg>
