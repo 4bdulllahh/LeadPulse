@@ -1,0 +1,6 @@
+# What LeadPulse needs to run
+PyQt6>=6.6.0
+aiohttp>=3.9          # visiting each lead's website, many at once
+dnspython>=2.6        # looking up each email domain's mail server (MX record)
+beautifulsoup4>=4.12  # company name, phone, LinkedIn and contact page from the home page
+openpyxl>=3.1.0       # reading .xlsx files and the Excel export
