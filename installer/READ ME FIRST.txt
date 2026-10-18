@@ -1,0 +1,23 @@
+LeadPulse: check your leads are still alive
+
+HOW TO INSTALL
+
+1. Extract this zip first: right-click it and choose "Extract All".
+   (Setup needs the "runtime" folder next to it, so it can't run from inside the zip.)
+2. Open the extracted folder and double-click LeadPulse-Setup.exe.
+3. Click Install. At the end, choose your shortcuts and whether LeadPulse
+   opens when Windows starts.
+
+"Windows protected your PC"? LeadPulse is not code-signed yet. Click
+"More info", then "Run anyway".
+
+No administrator password needed. No account, no sign-in: your checks, results
+and settings stay on this computer, in %APPDATA%\LeadPulse.
+
+To remove LeadPulse: Settings > Uninstall LeadPulse inside the app, or
+Windows Settings > Apps.
+
+Free software with no warranty. LeadPulse's code is MIT licensed (LICENSE.txt);
+this download includes PyQt6 and is distributed under the GNU GPL v3. See
+THIRD-PARTY-NOTICES.md and the licenses folder. Source code:
+https://github.com/4bdulllahh/LeadPulse
