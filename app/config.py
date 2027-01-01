@@ -5,7 +5,7 @@ from pathlib import Path
 
 APP_NAME = "LeadPulse"
 APP_TITLE = "LeadPulse"
-APP_VERSION = "v0.2.0 beta"
+APP_VERSION = "v0.2.1 beta"
 APP_TAGLINE = "Check your leads are still alive"
 REPO_URL = "https://github.com/4bdulllahh/LeadPulse"
 

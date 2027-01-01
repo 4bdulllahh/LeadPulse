@@ -11,7 +11,7 @@ page**), then hands you back your spreadsheet with all your columns plus the ans
 account, no subscription, nothing to pay: everything runs on your own computer.
 
 **Download:** [latest release](https://github.com/4bdulllahh/LeadPulse/releases/latest) ·
-**Version:** 0.2.0 (free beta) · **Works on:** Windows 10 and 11
+**Version:** 0.2.1 (free beta) · **Works on:** Windows 10 and 11
 
 [![Build](https://github.com/4bdulllahh/LeadPulse/actions/workflows/build.yml/badge.svg)](https://github.com/4bdulllahh/LeadPulse/actions/workflows/build.yml)
 [![Latest release](https://img.shields.io/github/v/release/4bdulllahh/LeadPulse?label=download&color=3b86dd)](https://github.com/4bdulllahh/LeadPulse/releases/latest)
@@ -99,7 +99,7 @@ around. Find leads with GeoHarvest, check them with LeadPulse, email them with H
 | Website Status | `Alive (200)`, `HTTP 404`, `Domain Unreachable`, `Timeout`, `SSL Error` or `No Website Provided` |
 | Is Website Alive | TRUE when the website answered |
 | Email Server Status | `Mail Server Found`, `No Mail Server (Dead)`, `Invalid Email Format` or `No Email Provided` |
-| Is Email Alive | TRUE when the email's domain has a mail server |
+| Is Email Alive | TRUE when the email's domain has a mail server. With several emails in one cell, one working domain is enough |
 | Phone Number Found | From the home page, if it shows one |
 | LinkedIn | The company's LinkedIn link, if the home page has one |
 | Contact Page | A link to the contact page, if the home page has one |

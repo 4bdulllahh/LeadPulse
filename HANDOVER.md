@@ -5,7 +5,7 @@ decisions already made, so nobody re-asks them.
 
 ## Where things stand
 
-**Current version: v0.2.0 beta (2026-10-18).** LeadsVeri (v0.1, customtkinter, run as a loose
+**Current version: v0.2.1 beta (prepared 2027-01-01, a fix release; v0.2.0 was 2026-10-18).** LeadsVeri (v0.1, customtkinter, run as a loose
 exe) was renamed to LeadPulse and rebuilt in PyQt6 on GeoHarvest's code
 (github.com/4bdulllahh/GeoHarvest, local folder `MapScout`), which itself copies HomingPigeon
 (`Email-Sender`). Keep `APP_VERSION` (app/config.py) equal to the GitHub tag's numbers.
@@ -14,9 +14,9 @@ exe) was renamed to LeadPulse and rebuilt in PyQt6 on GeoHarvest's code
   README and the installer already say **LeadPulse**: the repo must be renamed to `LeadPulse`
   for the updater and links to work (GitHub redirects the old name to the new one, not the
   other way round).
-- Built locally: `dist/LeadPulse-v0.2.0-beta-windows.zip` (27 MB, packaged self-test OK).
+- Built locally: `dist/LeadPulse-v0.2.1-beta-windows.zip` (28 MB, packaged self-test OK).
 
-**Fixed after v0.2.0, not released yet (2027-01-01):** a cell with several emails (`a@x.com, b@y.com`,
+**Fixed in v0.2.1:** a cell with several emails (`a@x.com, b@y.com`,
 as GeoHarvest exports them) was marked "Invalid Email Format". The cell is now split on commas,
 semicolons and line breaks, and counts as alive if any address has a mail server.
 
@@ -25,7 +25,8 @@ semicolon CSV, start, Stop in 0.14 s, Resume from Past checks, `_verified.xlsx` 
 filters); Setup from the extracted zip into a test folder (install, update over it with a stale
 file removed and no `.new`/`.old` left, the app reopened, uninstall removed everything).
 **Not tested:** a default-folder install with real shortcuts and the Settings > Apps entry (the
-code is GeoHarvest's, tested there), Update now against a real published release, Windows 10.
+code is GeoHarvest's, tested there), Update now against a real published release
+(v0.2.0 to v0.2.1 is the first chance), Windows 10.
 
 ## Decisions (do not re-ask)
 
