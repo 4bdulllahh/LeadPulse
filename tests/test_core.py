@@ -1,6 +1,7 @@
 """Tests for app/core and the updater. No network needed."""
 from __future__ import annotations
 
+import asyncio
 import csv
 
 import pytest
@@ -59,6 +60,29 @@ def test_helpers():
     assert checker.email_domain("Jo <jo@Acme.CO.uk>") == "acme.co.uk"
     assert checker.valid_email("jo@acme.com") and not checker.valid_email("jo@acme")
     assert checker.host_of("https://www.acme.com/x") == "acme.com"
+
+
+def test_check_mail_with_several_addresses():
+    import dns.resolver
+
+    class Resolver:
+        async def resolve(self, domain, *_args, **_kwargs):
+            if domain == "dead.com":
+                raise dns.resolver.NXDOMAIN
+            if domain == "slow.com":
+                raise TimeoutError
+
+    def check(cell):
+        return asyncio.run(checker.check_mail(Resolver(), cell, asyncio.Semaphore(1)))
+
+    found = ("Mail Server Found", True)
+    assert check("a@acme.com") == check("a@acme.com, b@acme.com") == found
+    assert check("a@dead.com; b@acme.com") == check("a@dead.com\nb@acme.com,") == found
+    assert check("broken, b@acme.com") == found
+    assert check("a@dead.com, b@dead.com") == ("No Mail Server (Dead)", False)
+    assert check("a@slow.com, b@dead.com") == ("DNS Lookup Failed", False)  # not known to be dead
+    assert check("john doe@acme.com") == check("a@acme, b") == ("Invalid Email Format", False)
+    assert check(" ") == ("No Email Provided", False)
 
 
 def test_extras_from_home_page():

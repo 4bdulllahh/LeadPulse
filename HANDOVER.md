@@ -16,7 +16,11 @@ exe) was renamed to LeadPulse and rebuilt in PyQt6 on GeoHarvest's code
   other way round).
 - Built locally: `dist/LeadPulse-v0.2.0-beta-windows.zip` (27 MB, packaged self-test OK).
 
-**Tested:** 11 unit tests; live checks of real sites; the real window offscreen (load a
+**Fixed after v0.2.0, not released yet (2027-01-01):** a cell with several emails (`a@x.com, b@y.com`,
+as GeoHarvest exports them) was marked "Invalid Email Format". The cell is now split on commas,
+semicolons and line breaks, and counts as alive if any address has a mail server.
+
+**Tested:** 12 unit tests; live checks of real sites; the real window offscreen (load a
 semicolon CSV, start, Stop in 0.14 s, Resume from Past checks, `_verified.xlsx` saved, Results
 filters); Setup from the extracted zip into a test folder (install, update over it with a stale
 file removed and no `.new`/`.old` left, the app reopened, uninstall removed everything).

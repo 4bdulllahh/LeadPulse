@@ -179,6 +179,12 @@ def valid_email(email) -> bool:
     return bool(EMAIL_RE.match(str(email or "").strip()))
 
 
+def split_emails(cell) -> list[str]:
+    """The valid addresses in a cell, which may hold several ("a@x.com, b@y.com")."""
+    # Not split on spaces: "john doe@acme.com" is a typo, not the address doe@acme.com
+    return [e.strip() for e in re.split(r"[,;\r\n]", str(cell or "")) if valid_email(e)]
+
+
 def extras(html: str, base_url: str, fallback_name: str) -> dict:
     """Company name, phone, LinkedIn and contact page from a home page."""
     found = {"company_name": fallback_name, "phone": "", "linkedin": "", "contact_page": ""}
@@ -259,22 +265,27 @@ async def check_website(session, website, semaphore) -> tuple[str, bool, str, st
 
 
 async def check_mail(resolver, email, semaphore) -> tuple[str, bool]:
+    """(status, alive). With several addresses, one working mail server is enough."""
     import dns.resolver
 
     if not str(email or "").strip():
         return "No Email Provided", False
-    if not valid_email(email):
+    domains = dict.fromkeys(e.rsplit("@", 1)[1].lower() for e in split_emails(email))
+    if not domains:
         return "Invalid Email Format", False
-    async with semaphore:
-        try:
-            await resolver.resolve(email_domain(email), "MX", lifetime=DNS_TIMEOUT)
-            return "Mail Server Found", True
-        except (dns.resolver.NoAnswer, dns.resolver.NXDOMAIN):
-            return "No Mail Server (Dead)", False
-        except dns.resolver.NoNameservers:
-            return "DNS Servers Unreachable", False
-        except Exception:  # noqa: BLE001
-            return "DNS Lookup Failed", False
+    problem = "No Mail Server (Dead)"  # only if every domain says so
+    for domain in domains:
+        async with semaphore:
+            try:
+                await resolver.resolve(domain, "MX", lifetime=DNS_TIMEOUT)
+                return "Mail Server Found", True
+            except (dns.resolver.NoAnswer, dns.resolver.NXDOMAIN):
+                pass
+            except dns.resolver.NoNameservers:
+                problem = "DNS Servers Unreachable"
+            except Exception:  # noqa: BLE001
+                problem = "DNS Lookup Failed"
+    return problem, False
 
 
 async def check_lead(session, resolver, email, website, web_sem, dns_sem) -> dict:
